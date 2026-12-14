@@ -169,7 +169,10 @@
          qu'aucune image ne puisse rester invisible en cas d'imprévu.
   ------------------------------------------------------------------------ */
 
-  var MOUVEMENT_OK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  /* Dans l'aperçu de l'éditeur, la page se recharge à chaque frappe :
+     pas d'apparition en fondu, le contenu doit être là tout de suite. */
+  var MOUVEMENT_OK = window.self === window.top
+                     && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
                      && "IntersectionObserver" in window
                      && "animate" in document.documentElement;
 
@@ -368,6 +371,7 @@
   ------------------------------------------------------------------------ */
 
   function curseurPersonnalise() {
+    if (SITE.curseur === false) return;      /* réglable dans l'éditeur */
     if (!window.matchMedia("(pointer: fine) and (hover: hover)").matches) return;
 
     var el = document.createElement("div");

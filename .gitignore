@@ -32,3 +32,17 @@ images/projets/**/*.psd
 images/projets/**/*-original.pdf
 images/info/*.jpg
 images/info/*.png
+
+# Éditeur : originaux déposés, fichiers retirés et sauvegardes automatiques
+images/projets/*/originaux/
+images/extras/*/originaux/
+images/info/originaux/
+images/extras/**/*.jpg
+images/extras/**/*.jpeg
+images/extras/**/*.JPG
+images/extras/**/*.png
+images/extras/**/*.PNG
+images/extras/**/*.gif
+images/extras/**/*.ai
+images/extras/**/*.psd
+outils/editeur/sauvegardes/

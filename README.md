@@ -17,6 +17,50 @@ puis ouvrir <http://localhost:8765>.
 
 ---
 
+## Modifier le site avec l'éditeur
+
+Double-cliquer **`Modifier le site.bat`**. Une fenêtre noire s'ouvre (la
+laisser ouverte), puis l'éditeur apparaît dans le navigateur. Les onglets du
+haut couvrent tout le site ; à droite, l'aperçu du vrai site se met à jour à
+chaque modification, avant même d'enregistrer.
+
+- **Projets** : liste à gauche, formulaire au centre. « + Nouveau projet »,
+  écrire le titre (l'adresse de la page en découle), remplir les champs, puis
+  glisser les fichiers dans « Images ». Photos, plans en PDF (une image par
+  page, recadrée), fichiers Illustrator, GIF animés et vidéos sont convertis
+  pour le web automatiquement. La première photo devient la couverture ;
+  l'étoile ★ d'une image la choisit à la place. Chaque image a sa largeur,
+  sa position et son décalage ; on glisse les vignettes pour l'ordre. La
+  colonne de gauche règle aussi l'ordre de la bande d'accueil.
+- **Extras** : même fonctionnement. La première image devient la vignette de
+  la mosaïque ; « Visible sur le site » publie ou masque un extra ; « Plus
+  tôt / Plus tard » règle sa place dans la mosaïque.
+- **Info** : portrait, présentation, et les sections (Formation, Expérience…)
+  avec leurs lignes. *Astérisques* pour l'italique.
+- **Contact** : phrase d'introduction et liens. Pour un courriel, un
+  téléphone ou Instagram, il suffit d'écrire l'adresse, le numéro ou le
+  pseudo : le lien se fait tout seul.
+- **Paramètres** : nom affiché, noms du menu, couleurs (avec un contrôle de
+  lisibilité), police, tailles du texte, largeur du contenu, curseur.
+  « Revenir aux réglages d'origine » remet la direction artistique de départ.
+
+**Enregistrer** : bouton « Enregistrer » ou Ctrl+S, qui écrit tous les onglets
+modifiés d'un coup (un point bleu les signale). Rien n'est en ligne tant que tu
+n'as pas publié : ouvrir GitHub Desktop, « Commit to main », puis
+« Push origin ».
+
+Les fichiers déposés sont gardés tels quels dans un dossier `originaux/`
+(par projet, par extra, et `images/info/originaux/`), jamais envoyé sur
+GitHub. Une image retirée est rangée dans `originaux/retires/` à
+l'enregistrement : rien n'est effacé. Chaque enregistrement garde aussi une
+copie des anciens fichiers dans `outils/editeur/sauvegardes/` (les 30
+dernières de chacun).
+
+L'éditeur réécrit les fichiers de `data/` dans un format simple, sans
+commentaires. On peut toujours les modifier à la main, éditeur fermé.
+
+---
+
 ## Où se trouve quoi
 
 | Dossier | Contenu |

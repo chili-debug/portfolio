@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Éditeur — portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173eeb'/%3E%3Cpath d='M9 22l2-6 9-9 4 4-9 9z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap">
+<link rel="stylesheet" href="editeur.css">
+</head>
+<body>
+
+<!-- Message affiché si la page est ouverte sans le serveur (par exemple en ligne) -->
+<div id="hors-ligne" class="hors-ligne" hidden>
+  <h1>L’éditeur ne fonctionne que sur ton ordinateur</h1>
+  <p>Double-clique sur <strong>Modifier le site.bat</strong> dans le dossier du portfolio.</p>
+</div>
+
+<div id="app" class="app" data-mode="projets" hidden>
+
+  <!-- ============================== barre du haut -->
+  <header class="barre">
+    <span class="marque">Portfolio</span>
+    <nav class="modes" aria-label="Sections du site">
+      <button type="button" data-mode="projets" class="actif">Projets</button>
+      <button type="button" data-mode="extras">Extras</button>
+      <button type="button" data-mode="info">Info</button>
+      <button type="button" data-mode="contact">Contact</button>
+      <button type="button" data-mode="parametres">Paramètres</button>
+    </nav>
+    <span class="etat" id="etat">À jour</span>
+    <button type="button" class="btn btn--plein" id="enregistrer" disabled>Enregistrer</button>
+  </header>
+
+  <!-- ============================== colonne 1 : liste (projets, extras) -->
+  <aside class="liste">
+    <div class="liste__tete">
+      <button type="button" class="btn btn--plein" id="nouveau">+ Nouveau projet</button>
+    </div>
+    <ol class="liste__elements" id="elements"></ol>
+
+    <section class="accueil" data-seulement="projets">
+      <h2 class="titre-section">Accueil</h2>
+      <p class="aide">Projets de la bande d’accueil, de gauche à droite.</p>
+      <ol class="accueil__liste" id="accueil"></ol>
+    </section>
+    <p class="aide aide--liste" data-seulement="extras">L’ordre de cette liste est celui de la mosaïque.</p>
+  </aside>
+
+  <!-- ============================== colonne 2 : formulaires -->
+  <main class="formulaire" id="formulaire">
+
+    <div class="vide" id="vide">Choisis un élément à gauche, ou crée-en un nouveau.</div>
+
+    <!-- ------------------------------------------------ projet ou extra -->
+    <form id="fiche" class="panneau" hidden autocomplete="off" onsubmit="return false">
+      <div class="fiche__tete">
+        <input class="champ-titre" data-champ="titre" placeholder="Titre" required>
+        <p class="adresse" id="adresse"></p>
+      </div>
+
+      <section class="bloc" data-seulement="extras">
+        <h2 class="titre-section">Publication</h2>
+        <label class="case"><input type="checkbox" id="publie"> Visible sur le site</label>
+        <p class="aide espace">Décoché, l’extra reste ici mais n’apparaît nulle part en ligne.</p>
+        <div class="ligne-boutons">
+          <span class="aide">Place dans la mosaïque :</span>
+          <button type="button" class="btn" id="plus-tot">↑ Plus tôt</button>
+          <button type="button" class="btn" id="plus-tard">↓ Plus tard</button>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Informations</h2>
+        <div class="grille">
+          <label data-seulement="projets">Numéro<input data-champ="no" placeholder="014"></label>
+          <label>Année<input data-champ="annee" placeholder="2026" inputmode="numeric"></label>
+          <label data-seulement="projets">Session<input data-champ="date" placeholder="Hiver 2026"></label>
+          <label data-seulement="projets">Étiquette accueil<input data-champ="court" placeholder="H26"></label>
+          <label class="large" data-seulement="extras">Vignette dans la mosaïque
+            <select data-champ="ratio">
+              <option value="3/2">Paysage (3:2)</option>
+              <option value="1/1">Carré</option>
+              <option value="7/12">Portrait (7:12)</option>
+              <option value="4/5">Portrait doux (4:5)</option>
+              <option value="16/9">Large (16:9)</option>
+            </select>
+          </label>
+          <label class="large" data-seulement="projets">Type<input data-champ="type" placeholder="Multilogement"></label>
+          <label class="large" data-seulement="projets">Sous-titre<input data-champ="sousTitre" placeholder="Facultatif"></label>
+          <label class="large" data-seulement="projets">Cours / cadre<input data-champ="cadre" placeholder="Atelier V"></label>
+          <label class="large" data-seulement="projets">Lieu<input data-champ="lieu" placeholder="Québec, QC"></label>
+          <label class="large" data-seulement="projets">Supervision<input data-champ="superviseur" placeholder="Supervisé par …"></label>
+        </div>
+        <label class="case" data-seulement="projets"><input type="checkbox" id="sur-accueil"> Afficher sur la page d’accueil</label>
+      </section>
+
+      <section class="bloc" data-seulement="projets">
+        <h2 class="titre-section">Projet d’équipe</h2>
+        <p class="aide">Laisse vide pour un projet individuel : ces lignes disparaissent du site.</p>
+        <div class="grille">
+          <label class="large">En collaboration avec<input data-champ="collaborateurs" placeholder="Prénom Nom et Prénom Nom"></label>
+          <label class="large">Ma contribution<input data-champ="contribution" placeholder="Conception, rendus…"></label>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Texte</h2>
+        <label data-seulement="projets">Concept <span class="aide">— une phrase mise en avant, facultative</span>
+          <input data-champ="concept" placeholder="À deux, c’est mieux.">
+        </label>
+        <label>Description <span class="aide">— chaque retour à la ligne commence un paragraphe</span>
+          <textarea data-champ="description" rows="9"></textarea>
+        </label>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Couverture</h2>
+        <p class="aide" data-seulement="projets">L’image de l’index, de l’accueil et du haut de la page.</p>
+        <p class="aide" data-seulement="extras">La vignette de la mosaïque, aussi montrée en grand en haut de la page.</p>
+        <div class="couverture" id="couverture"></div>
+        <div class="depot" data-role="couverture">
+          <span class="depot__texte">Glisse une image ici, ou</span> <button type="button" class="lien">choisis un fichier</button>
+          <input type="file" accept="image/*,.pdf,.ai" hidden>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Images</h2>
+        <p class="aide">Photos, plans, PDF, fichiers Illustrator, GIF ou vidéos — tout est converti pour le web.
+          Glisse les vignettes pour changer l’ordre.</p>
+        <div class="depot depot--grand" data-role="images">
+          <span class="depot__texte">Glisse tes fichiers ici, ou</span> <button type="button" class="lien">choisis-les</button>
+          <input type="file" multiple accept="image/*,video/*,.pdf,.ai,.gif" hidden>
+        </div>
+        <ol class="images" id="images"></ol>
+      </section>
+
+      <section class="bloc" data-seulement="projets">
+        <h2 class="titre-section">Vidéo et téléchargement</h2>
+        <div class="grille">
+          <label class="large">Vidéo YouTube <span class="aide">— lien ou identifiant</span>
+            <input id="youtube" placeholder="https://youtu.be/…">
+          </label>
+          <label class="large">Titre de la vidéo<input id="youtube-titre" placeholder="Processus"></label>
+        </div>
+        <div class="telechargement" id="telechargement"></div>
+        <div class="depot" data-role="telechargement">
+          <span class="depot__texte">PDF à télécharger (un livre, un dossier…) : glisse-le ici, ou</span> <button type="button" class="lien">choisis-le</button>
+          <input type="file" accept=".pdf" hidden>
+        </div>
+      </section>
+
+      <section class="bloc bloc--danger">
+        <button type="button" class="btn btn--danger" id="supprimer">Retirer du site</button>
+        <p class="aide">Ses fichiers restent sur ton ordinateur.</p>
+      </section>
+    </form>
+
+    <!-- ------------------------------------------------ info -->
+    <form id="panneau-info" class="panneau" hidden autocomplete="off" onsubmit="return false">
+      <h1 class="titre-panneau">Page Info</h1>
+
+      <section class="bloc">
+        <h2 class="titre-section">Portrait</h2>
+        <div class="couverture" id="portrait"></div>
+        <div class="depot" data-role="portrait">
+          <span class="depot__texte">Glisse une nouvelle photo ici, ou</span> <button type="button" class="lien">choisis un fichier</button>
+          <input type="file" accept="image/*" hidden>
+        </div>
+        <label class="espace">Description de la photo <span class="aide">— lue par les lecteurs d’écran</span>
+          <input id="portrait-alt" placeholder="Portrait de …">
+        </label>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Présentation</h2>
+        <label>Chaque retour à la ligne commence un paragraphe
+          <textarea id="bio" rows="6"></textarea>
+        </label>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Sections</h2>
+        <p class="aide">Pour mettre des mots en italique, entoure-les d’astérisques : *Pour l’instant*.</p>
+        <div id="sections"></div>
+        <button type="button" class="btn" id="ajouter-section">+ Ajouter une section</button>
+      </section>
+    </form>
+
+    <!-- ------------------------------------------------ contact -->
+    <form id="panneau-contact" class="panneau" hidden autocomplete="off" onsubmit="return false">
+      <h1 class="titre-panneau">Contact et réseaux</h1>
+
+      <section class="bloc">
+        <h2 class="titre-section">Phrase d’introduction</h2>
+        <label><textarea id="contact-intro" rows="2"></textarea></label>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Liens</h2>
+        <p class="aide">Pour un courriel, un téléphone ou Instagram, écris seulement l’adresse, le numéro ou le pseudo : le lien se fait tout seul.</p>
+        <div id="liens"></div>
+        <div class="ligne-boutons">
+          <span class="aide">Ajouter :</span>
+          <button type="button" class="btn" data-ajout="courriel">Courriel</button>
+          <button type="button" class="btn" data-ajout="instagram">Instagram</button>
+          <button type="button" class="btn" data-ajout="linkedin">LinkedIn</button>
+          <button type="button" class="btn" data-ajout="telephone">Téléphone</button>
+          <button type="button" class="btn" data-ajout="site">Site web</button>
+          <button type="button" class="btn" data-ajout="autre">Autre</button>
+        </div>
+      </section>
+    </form>
+
+    <!-- ------------------------------------------------ paramètres -->
+    <form id="panneau-parametres" class="panneau" hidden autocomplete="off" onsubmit="return false">
+      <h1 class="titre-panneau">Paramètres du site</h1>
+
+      <section class="bloc">
+        <h2 class="titre-section">Identité</h2>
+        <label>Nom affiché en bas de chaque page<input id="site-nom"></label>
+        <p class="aide espace">Noms des entrées du menu</p>
+        <div class="grille" id="menu"></div>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Couleurs</h2>
+        <div class="couleurs">
+          <label>Fond<span class="couleur"><input type="color" data-couleur="fond"><input data-hex="fond" maxlength="7" spellcheck="false"></span></label>
+          <label>Texte<span class="couleur"><input type="color" data-couleur="texte"><input data-hex="texte" maxlength="7" spellcheck="false"></span></label>
+          <label>Accent <span class="aide">— liens, survol, curseur</span><span class="couleur"><input type="color" data-couleur="accent"><input data-hex="accent" maxlength="7" spellcheck="false"></span></label>
+        </div>
+        <p class="aide" id="contraste"></p>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Police</h2>
+        <label>Famille<select id="police"></select></label>
+        <p class="echantillon" id="echantillon">Murmures — Atelier IV, Hiver 2026<br>
+          <em>Un silence sans hypocrisie pour retrouver ce qui était perdu.</em></p>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Tailles du texte</h2>
+        <div class="grille grille--3">
+          <label>Menu<span class="unite"><input type="number" min="10" max="60" data-taille="t-menu"> px</span></label>
+          <label>Titres<span class="unite"><input type="number" min="10" max="60" data-taille="t-titre"> px</span></label>
+          <label>Index et accueil<span class="unite"><input type="number" min="8" max="40" data-taille="t-index"> px</span></label>
+          <label>Informations<span class="unite"><input type="number" min="8" max="30" data-taille="t-corps"> px</span></label>
+          <label>Paragraphes<span class="unite"><input type="number" min="8" max="30" data-taille="t-prose"> px</span></label>
+          <label>Légendes<span class="unite"><input type="number" min="7" max="20" data-taille="t-legende"> px</span></label>
+        </div>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-section">Mise en page</h2>
+        <label>Largeur maximale du contenu<span class="unite"><input type="number" min="900" max="2400" step="20" data-taille="contenu-max"> px</span></label>
+        <label class="case"><input type="checkbox" id="curseur"> Curseur en point de couleur (accent)</label>
+      </section>
+
+      <section class="bloc">
+        <button type="button" class="btn" id="reglages-origine">Revenir aux réglages d’origine</button>
+        <p class="aide espace">Blanc, presque noir, bleu #173eeb, Geist et les tailles de la maquette. Rien n’est écrit avant « Enregistrer ».</p>
+      </section>
+    </form>
+  </main>
+
+  <!-- ============================== colonne 3 : aperçu -->
+  <section class="apercu">
+    <header class="apercu__tete">
+      <div class="onglets" id="vues" role="tablist"></div>
+      <span class="apercu__note" id="note-apercu"></span>
+    </header>
+    <div class="apercu__scene" id="scene"><iframe id="cadre" title="Aperçu du site"></iframe></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="modele-image">
+  <li class="carte" draggable="true">
+    <div class="carte__media"></div>
+    <div class="carte__champs">
+      <input class="carte__legende" placeholder="Légende (facultative)">
+      <div class="carte__ligne">
+        <select class="carte__taille" title="Largeur">
+          <option value="pleine">Pleine largeur</option>
+          <option value="grande">Grande</option>
+          <option value="moyenne">Moyenne</option>
+          <option value="petite">Petite</option>
+          <option value="mini">Mini</option>
+        </select>
+        <select class="carte__position" title="Position">
+          <option value="gauche">à gauche</option>
+          <option value="centre">au centre</option>
+          <option value="droite">à droite</option>
+        </select>
+        <label class="carte__decalage" title="Décaler vers le bas, en pixels">↓ <input type="number" min="0" step="10" placeholder="0"></label>
+      </div>
+    </div>
+    <div class="carte__actions">
+      <button type="button" class="carte__couv" title="Utiliser comme couverture">★</button>
+      <button type="button" class="carte__haut" title="Monter">↑</button>
+      <button type="button" class="carte__bas" title="Descendre">↓</button>
+      <button type="button" class="carte__retirer" title="Retirer">✕</button>
+    </div>
+  </li>
+</template>
+
+<script src="editeur.js"></script>
+</body>
+</html>
