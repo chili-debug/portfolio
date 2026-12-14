@@ -90,7 +90,7 @@ const PROJECTS = [
     "annee": "2024",
     "court": "A24",
     "cadre": "Imagination et vision spatiale architectonique",
-    "lieu": "",
+    "lieu": "Quelque part",
     "type": "Dessins au fusain",
     "sousTitre": "",
     "date": "Automne 2024",
@@ -494,7 +494,7 @@ const PROJECTS = [
     "annee": "2025",
     "court": "H25",
     "cadre": "Théories de l’architecture, de 1945 à aujourd’hui",
-    "lieu": "",
+    "lieu": "Quelque part",
     "type": "Livre d'artiste",
     "sousTitre": "",
     "date": "Hiver 2025",
@@ -574,7 +574,7 @@ const PROJECTS = [
     "annee": "2025",
     "court": "A25",
     "cadre": "Conceptualisation et interprétation spatiale architectonique",
-    "lieu": "",
+    "lieu": "Quelque part",
     "type": "Exploration de la matière",
     "sousTitre": "",
     "date": "Automne 2025",
@@ -643,7 +643,7 @@ const PROJECTS = [
     "annee": "2025",
     "court": "A25",
     "cadre": "Conceptualisation et interprétation spatiale architectonique",
-    "lieu": "",
+    "lieu": "Quelque part",
     "type": "Exploration de la matière",
     "sousTitre": "Abysse",
     "date": "Automne 2025",
@@ -655,7 +655,37 @@ const PROJECTS = [
     "cover": "images/projets/exploration-biosourcee/cover.webp",
     "coverW": 2000,
     "coverH": 1506,
-    "images": []
+    "images": [
+      {
+        "src": "images/projets/exploration-biosourcee/e3-equipe-04-topo-01.webp",
+        "legende": "",
+        "w": 1263,
+        "h": 2000,
+        "taille": "grande",
+        "position": "centre"
+      },
+      {
+        "src": "images/projets/exploration-biosourcee/e3-equipe-04-topo-04.webp",
+        "legende": "",
+        "w": 2000,
+        "h": 1333,
+        "taille": "grande",
+        "position": "centre"
+      },
+      {
+        "src": "images/projets/exploration-biosourcee/e3-equipe-04-topo-03.webp",
+        "legende": "",
+        "w": 2000,
+        "h": 1333,
+        "taille": "grande",
+        "position": "centre"
+      }
+    ],
+    "telechargement": {
+      "label": "Télécharger le PDF du processus",
+      "href": "images/projets/exploration-biosourcee/abysse.pdf",
+      "taille": "10 Mo"
+    }
   },
   {
     "slug": "re-modelisation-espace-de-travail",
@@ -664,7 +694,7 @@ const PROJECTS = [
     "annee": "2026",
     "court": "H26",
     "cadre": "Figuration et conceptualisation numériques",
-    "lieu": "",
+    "lieu": "Quelque part",
     "type": "Modélisation 3D",
     "sousTitre": "",
     "date": "Hiver 2026",
@@ -834,5 +864,34 @@ const PROJECTS = [
         "position": "centre"
       }
     ]
+  },
+  {
+    "slug": "502-bad-gateway",
+    "no": "014",
+    "titre": "502 BAD GATEWAY",
+    "annee": "2026",
+    "court": "A26",
+    "cadre": "Seminar : Ground Truth?",
+    "lieu": "Munich, DE",
+    "type": "Court-métrage",
+    "sousTitre": "",
+    "date": "Automne 2026",
+    "superviseur": "",
+    "collaborateurs": "",
+    "concept": "",
+    "description": "Il s’agit d’un court métrage qui vise à illustrer mon expérience au sein du centre de données\nà travers des images du quotidien. J’ai pensé que la vidéo serait le meilleur moyen de rendre compte de l’intérieur du bâtiment. Sous un angle dystopique, des images évoquant des métaphores visuelles sont présentées en parallèle d’une narration.\n\nLe centre de données est situé au 20, Agnes-Pockels-Bogen, à Munich. Il appartient à la\nville de Munich, qui en assure également l’exploitation. Lorsque j’ai mené mon enquête sur place dans le cadre de mon travail de terrain, je ne savais pas exactement quel bâtiment abritait le véritable centre de données, car celui-ci se trouvait au sein d’un campus composé de plusieurs bâtiments. Des employés m’ont dirigé vers ce bâtiment, et j’avais raison de\npenser qu’il s’agissait bien du véritable centre de données. Ma question était la suivante : que se cache-t-il derrière cette porte fermée?\n\n\n",
+    "contribution": "",
+    "cover": "images/projets/502-bad-gateway/poster.webp",
+    "coverW": 1500,
+    "coverH": 2000,
+    "images": [],
+    "video": {
+      "youtube": "voHm34YdG5I"
+    },
+    "telechargement": {
+      "label": "Télécharger le PDF de la documentation",
+      "href": "images/projets/502-bad-gateway/documentation.pdf",
+      "taille": "3 Mo"
+    }
   }
 ];
