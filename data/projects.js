@@ -786,6 +786,30 @@ const PROJECTS = [
         "taille": "moyenne",
         "position": "droite",
         "decalage": 70
+      },
+      {
+        "src": "images/projets/empreinte-de-la-ville/4-beau.webp",
+        "legende": "Photo de la maquette (Impression résine)",
+        "w": 1506,
+        "h": 2000,
+        "taille": "petite",
+        "position": "droite"
+      },
+      {
+        "src": "images/projets/empreinte-de-la-ville/5-wow.webp",
+        "legende": "Photo de la maquette (Impression résine)",
+        "w": 1506,
+        "h": 2000,
+        "taille": "mini",
+        "position": "gauche"
+      },
+      {
+        "src": "images/projets/empreinte-de-la-ville/2-tout.webp",
+        "legende": "Photo de la maquette (Impression résine)",
+        "w": 2000,
+        "h": 1203,
+        "taille": "grande",
+        "position": "droite"
       }
     ]
   },
@@ -879,7 +903,7 @@ const PROJECTS = [
     "superviseur": "",
     "collaborateurs": "",
     "concept": "",
-    "description": "Il s’agit d’un court métrage qui vise à illustrer mon expérience au sein du centre de données\nà travers des images du quotidien. J’ai pensé que la vidéo serait le meilleur moyen de rendre compte de l’intérieur du bâtiment. Sous un angle dystopique, des images évoquant des métaphores visuelles sont présentées en parallèle d’une narration.\n\nLe centre de données est situé au 20, Agnes-Pockels-Bogen, à Munich. Il appartient à la\nville de Munich, qui en assure également l’exploitation. Lorsque j’ai mené mon enquête sur place dans le cadre de mon travail de terrain, je ne savais pas exactement quel bâtiment abritait le véritable centre de données, car celui-ci se trouvait au sein d’un campus composé de plusieurs bâtiments. Des employés m’ont dirigé vers ce bâtiment, et j’avais raison de\npenser qu’il s’agissait bien du véritable centre de données. Ma question était la suivante : que se cache-t-il derrière cette porte fermée?\n\n\n",
+    "description": "Il s’agit d’un court métrage qui vise à illustrer mon expérience au sein du centre de données\nà travers des images du quotidien. J’ai pensé que la vidéo serait le meilleur moyen de rendre compte de l’intérieur du bâtiment. Sous un angle dystopique, des images évoquant des métaphores visuelles sont présentées en parallèle d’une narration.\n\nLe centre de données est situé au 20, Agnes-Pockels-Bogen, à Munich. Il appartient à la ville de Munich, qui en assure également l’exploitation. Lorsque j’ai mené mon enquête sur place dans le cadre de mon travail de terrain, je ne savais pas exactement quel bâtiment abritait le véritable centre de données, car celui-ci se trouvait au sein d’un campus composé de plusieurs bâtiments. Des employés m’ont dirigé vers ce bâtiment, et j’avais raison de penser qu’il s’agissait bien du véritable centre de données. Ma question était la suivante : que se cache-t-il derrière cette porte fermée?\n\n\n",
     "contribution": "",
     "cover": "images/projets/502-bad-gateway/poster.webp",
     "coverW": 1500,

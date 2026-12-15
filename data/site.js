@@ -47,6 +47,11 @@ const SITE = {
         "label": "Courriel",
         "valeur": "lily-mei.fournier@outlook.com",
         "href": "mailto:lily-mei.fournier@outlook.com"
+      },
+      {
+        "label": "LinkedIn",
+        "valeur": "Lily-Mei Fournier",
+        "href": "https://www.linkedin.com/in/lily-mei-fournier-8479a3374/"
       }
     ]
   }
